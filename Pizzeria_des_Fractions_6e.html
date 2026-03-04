@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Pizzeria des Fractions - Activité Découverte 6e</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pizza-crust: #E8A849;
+  --pizza-sauce: #D94F30;
+  --pizza-cheese: #F5D66B;
+  --bg-warm: #FFF8F0;
+  --bg-card: #FFFFFF;
+  --accent-green: #4CAF50;
+  --accent-blue: #2196F3;
+  --accent-purple: #7C4DFF;
+  --text-dark: #3E2723;
+  --text-mid: #5D4037;
+  --text-light: #8D6E63;
+  --shadow: 0 4px 20px rgba(62,39,35,0.1);
+  --shadow-hover: 0 8px 30px rgba(62,39,35,0.18);
+  --radius: 16px;
+  --success: #43A047;
+  --error: #E53935;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg-warm);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Decorative background */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at 30% 20%, rgba(245,214,107,0.15) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 80%, rgba(217,79,48,0.08) 0%, transparent 50%);
+  z-index: -1;
+  animation: bgFloat 20s ease-in-out infinite alternate;
+}
+
+@keyframes bgFloat {
+  0% { transform: translate(0,0); }
+  100% { transform: translate(-3%,-3%); }
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 30px 20px 20px;
+  position: relative;
+}
+
+.header h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  color: var(--pizza-sauce);
+  text-shadow: 2px 2px 0 rgba(232,168,73,0.3);
+  letter-spacing: -0.5px;
+}
+
+.header .subtitle {
+  font-size: 1rem;
+  color: var(--text-light);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.pizza-emoji {
+  display: inline-block;
+  animation: wobble 2s ease-in-out infinite;
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+/* Progress bar */
+.progress-container {
+  max-width: 600px;
+  margin: 10px auto 20px;
+  padding: 0 20px;
+}
+
+.progress-bar {
+  height: 14px;
+  background: #F0E0CC;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pizza-crust), var(--pizza-sauce));
+  border-radius: 10px;
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.progress-label {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+/* Phase container */
+.phase-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+}
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  animation: slideUp 0.5s ease-out;
+  border: 2px solid transparent;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card-title {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3rem;
+  color: var(--accent-purple);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-title .icon {
+  font-size: 1.5rem;
+}
+
+.card p, .card li {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--text-mid);
+}
+
+.card ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.card ul li::before {
+  content: '🍕 ';
+}
+
+/* Pizza SVG visual */
+.pizza-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.pizza-visual svg {
+  filter: drop-shadow(2px 3px 4px rgba(0,0,0,0.15));
+}
+
+.operator {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem;
+  color: var(--accent-purple);
+}
+
+.result-text {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.3rem;
+  color: var(--pizza-sauce);
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* Interactive quiz */
+.quiz-question {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.choice-btn {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 14px 10px;
+  border: 3px solid #E0D5C8;
+  border-radius: 12px;
+  background: white;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.choice-btn:hover:not(.disabled) {
+  border-color: var(--accent-blue);
+  background: #F0F7FF;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(33,150,243,0.2);
+}
+
+.choice-btn.correct {
+  border-color: var(--success);
+  background: #E8F5E9;
+  color: var(--success);
+  animation: popCorrect 0.4s ease;
+}
+
+.choice-btn.wrong {
+  border-color: var(--error);
+  background: #FFEBEE;
+  color: var(--error);
+  animation: shake 0.4s ease;
+}
+
+.choice-btn.disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+@keyframes popCorrect {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* Feedback */
+.feedback {
+  text-align: center;
+  margin-top: 16px;
+  font-weight: 700;
+  font-size: 1rem;
+  min-height: 28px;
+  transition: opacity 0.3s;
+}
+
+.feedback.success { color: var(--success); }
+.feedback.error { color: var(--error); }
+
+/* Navigation buttons */
+.nav-btn {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.1rem;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-btn.primary {
+  background: linear-gradient(135deg, var(--pizza-sauce), #E8652A);
+  color: white;
+  box-shadow: 0 4px 15px rgba(217,79,48,0.35);
+}
+
+.nav-btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(217,79,48,0.45);
+}
+
+.nav-btn.secondary {
+  background: white;
+  color: var(--pizza-sauce);
+  border: 2px solid var(--pizza-sauce);
+}
+
+.nav-btn.secondary:hover {
+  background: #FFF5F2;
+}
+
+.nav-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+/* Score display */
+.score-display {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.score-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pizza-cheese), var(--pizza-crust));
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 25px rgba(232,168,73,0.35);
+}
+
+.score-number {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2.2rem;
+  color: var(--pizza-sauce);
+}
+
+.score-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-mid);
+}
+
+/* Highlight box */
+.highlight-box {
+  background: linear-gradient(135deg, #FFF3E0, #FFF8E1);
+  border-left: 4px solid var(--pizza-crust);
+  border-radius: 0 12px 12px 0;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+
+.highlight-box strong {
+  color: var(--pizza-sauce);
+}
+
+/* Rule box */
+.rule-box {
+  background: linear-gradient(135deg, #E8F5E9, #F1F8E9);
+  border: 2px dashed var(--accent-green);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin: 16px 0;
+  text-align: center;
+}
+
+.rule-box .rule-title {
+  font-family: 'Fredoka One', cursive;
+  color: var(--accent-green);
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.rule-box .rule-formula {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: 0.5px;
+}
+
+/* Fraction display */
+.fraction {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--text-dark);
+}
+
+.fraction .num {
+  border-bottom: 2px solid var(--text-dark);
+  padding: 0 6px 2px;
+  line-height: 1.2;
+}
+
+.fraction .den {
+  padding: 2px 6px 0;
+  line-height: 1.2;
+}
+
+/* Stars animation */
+.stars-container {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.star {
+  font-size: 2rem;
+  opacity: 0;
+  animation: starPop 0.4s ease forwards;
+}
+
+.star:nth-child(1) { animation-delay: 0.1s; }
+.star:nth-child(2) { animation-delay: 0.3s; }
+.star:nth-child(3) { animation-delay: 0.5s; }
+
+@keyframes starPop {
+  0% { opacity: 0; transform: scale(0) rotate(-30deg); }
+  70% { transform: scale(1.3) rotate(10deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+/* Confetti burst */
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 1000;
+  animation: confettiFall 2s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .choices { grid-template-columns: 1fr; max-width: 280px; }
+  .pizza-visual { gap: 10px; }
+  .card { padding: 20px 16px; }
+}
+
+/* Hidden utility */
+.hidden { display: none !important; }
+
+/* Table for recap */
+.recap-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 16px 0;
+  font-size: 0.95rem;
+}
+
+.recap-table th {
+  background: var(--pizza-sauce);
+  color: white;
+  font-weight: 700;
+  padding: 12px 10px;
+}
+
+.recap-table td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid #F0E0CC;
+}
+
+.recap-table tr:nth-child(even) td {
+  background: #FFF8F0;
+}
+
+/* Draggable pizza slices for interaction */
+.slice-bank {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.mini-slice {
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+  filter: drop-shadow(1px 2px 3px rgba(0,0,0,0.15));
+}
+
+.mini-slice:hover {
+  transform: scale(1.15);
+  filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.25));
+}
+
+.mini-slice.selected {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 8px rgba(76,175,80,0.6));
+}
+
+.input-fraction {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  width: 50px;
+  text-align: center;
+  border: 3px solid #E0D5C8;
+  border-radius: 8px;
+  padding: 6px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.input-fraction:focus {
+  border-color: var(--accent-blue);
+}
+
+.inline-fraction-input {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 8px;
+}
+
+.inline-fraction-input .num-input,
+.inline-fraction-input .den-input {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  width: 45px;
+  text-align: center;
+  border: 2px solid #E0D5C8;
+  border-radius: 6px;
+  padding: 4px;
+  outline: none;
+}
+
+.inline-fraction-input .bar {
+  width: 45px;
+  height: 2px;
+  background: var(--text-dark);
+  margin: 2px 0;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1><span class="pizza-emoji">🍕</span> La Pizzeria des Fractions</h1>
+  <div class="subtitle">Activité découverte — Somme et différence de fractions</div>
+</div>
+
+<div class="progress-container">
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+  </div>
+  <div class="progress-label" id="progressLabel">Étape 1 / 5</div>
+</div>
+
+<div class="phase-container" id="phaseContainer">
+  <!-- Content injected by JS -->
+</div>
+
+<script>
+const phases = [
+  // PHASE 1 — Situation de départ
+  {
+    render: (container) => {
+      container.innerHTML = `
+        <div class="card" style="animation-delay:0s">
+          <div class="card-title"><span class="icon">🧑‍🍳</span> Mission du jour</div>
+          <p>Tu es le nouveau pizzaïolo de la <strong>Pizzeria Fraction</strong> ! Tes clients commandent des parts de pizza et tu dois calculer combien ils en mangent au total.</p>
+          <p style="margin-top:10px">Chaque pizza est coupée en <strong>parts égales</strong>. Prêt(e) à relever le défi ?</p>
+        </div>
+        
+        <div class="card" style="animation-delay:0.15s">
+          <div class="card-title"><span class="icon">📋</span> Commande n°1 : Tom</div>
+          <p>Tom commande une pizza coupée en <strong>6 parts égales</strong>.</p>
+          <p>Il mange d'abord <strong>2 parts</strong>, puis il en reprend <strong>3 parts</strong>.</p>
+          
+          <div class="pizza-visual">
+            ${createPizzaSVG(6, [0,1], '#D94F30', 110)}
+            <span class="operator">+</span>
+            ${createPizzaSVG(6, [0,1,2], '#E8652A', 110)}
+            <span class="operator">=</span>
+            <span class="operator" style="font-size:2.5rem">?</span>
+          </div>
+          
+          <div class="quiz-question">Combien de parts Tom a-t-il mangées en tout ?</div>
+          <div class="choices" id="q1choices">
+            <button class="choice-btn" onclick="checkAnswer(this, false)">4 parts</button>
+            <button class="choice-btn" onclick="checkAnswer(this, true)">5 parts</button>
+            <button class="choice-btn" onclick="checkAnswer(this, false)">6 parts</button>
+            <button class="choice-btn" onclick="checkAnswer(this, false)">3 parts</button>
+          </div>
+          <div class="feedback" id="feedback1"></div>
+        </div>
+
+        <div class="card hidden" id="card1b" style="animation-delay:0s">
+          <div class="card-title"><span class="icon">💡</span> Traduisons en fractions !</div>
+          <p>La pizza est coupée en <strong>6 parts</strong>, donc chaque part vaut <span class="fraction"><span class="num">1</span><span class="den">6</span></span> de la pizza.</p>
+          
+          <div class="highlight-box">
+            <p>Tom mange <span class="fraction"><span class="num">2</span><span class="den">6</span></span> puis <span class="fraction"><span class="num">3</span><span class="den">6</span></span> de la pizza.</p>
+            <p style="margin-top:8px"><strong>En tout :</strong> <span class="fraction"><span class="num">2</span><span class="den">6</span></span> + <span class="fraction"><span class="num">3</span><span class="den">6</span></span> = <span class="fraction"><span class="num">5</span><span class="den">6</span></span></p>
+          </div>
+          
+          <div class="pizza-visual">
+            ${createPizzaSVG(6, [0,1,2,3,4], '#D94F30', 130)}
+          </div>
+          <div class="result-text">Tom a mangé <span class="fraction"><span class="num">5</span><span class="den">6</span></span> de la pizza !</div>
+
+          <div class="rule-box">
+            <div class="rule-title">🔎 Observation</div>
+            <div class="rule-formula">
+              <span class="fraction"><span class="num">2</span><span class="den">6</span></span> + <span class="fraction"><span class="num">3</span><span class="den">6</span></span> = <span class="fraction"><span class="num">2 + 3</span><span class="den">6</span></span> = <span class="fraction"><span class="num">5</span><span class="den">6</span></span>
+            </div>
+            <p style="margin-top:8px;font-size:0.9rem;color:var(--text-mid)">On additionne les <strong>numérateurs</strong> et on garde le <strong>même dénominateur</strong> !</p>
+          </div>
+          
+          <div class="nav-row">
+            <button class="nav-btn primary" onclick="goToPhase(1)">Commande suivante →</button>
+          </div>
+        </div>
+      `;
+    }
+  },
+
+  // PHASE 2 — Somme : entraînement guidé
+  {
+    render: (container) => {
+      container.innerHTML = `
+        <div class="card">
+          <div class="card-title"><span class="icon">📋</span> Commande n°2 : Léa</div>
+          <p>Léa prend une pizza coupée en <strong>8 parts</strong>.</p>
+          <p>Elle en mange <strong>3 parts</strong> le midi, puis <strong>2 parts</strong> le soir.</p>
+          
+          <div class="pizza-visual">
+            ${createPizzaSVG(8, [0,1,2], '#D94F30', 110)}
+            <span class="operator">+</span>
+            ${createPizzaSVG(8, [0,1], '#E8652A', 110)}
+            <span class="operator">=</span>
+            <span class="operator" style="font-size:2rem">?</span>
+          </div>
+          
+          <div class="quiz-question">Complète le calcul :</div>
+          <div style="text-align:center;font-size:1.2rem;font-weight:800;margin:12px 0">
+            <span class="fraction"><span class="num">3</span><span class="den">8</span></span>
+            + 
+            <span class="fraction"><span class="num">2</span><span class="den">8</span></span>
+            = 
+            <span class="inline-fraction-input">
+              <input class="num-input" id="ans2num" type="text" maxlength="2" placeholder="?">
+              <div class="bar"></div>
+              <input class="den-input" id="ans2den" type="text" maxlength="2" placeholder="?">
+            </span>
+          </div>
+          <div class="nav-row">
+            <button class="nav-btn primary" onclick="checkPhase2()">Vérifier ✓</button>
+          </div>
+          <div class="feedback" id="feedback2"></div>
+        </div>
+
+        <div class="card hidden" id="card2b">
+          <div class="card-title"><span class="icon">✅</span> Bravo !</div>
+          <div class="pizza-visual">
+            ${createPizzaSVG(8, [0,1,2,3,4], '#D94F30', 130)}
+          </div>
+          <div class="result-text">Léa a mangé <span class="fraction"><span class="num">5</span><span class="den">8</span></span> de sa pizza !</div>
+          
+          <div class="nav-row">
+            <button class="nav-btn primary" onclick="goToPhase(2)">Découvrir la soustraction →</button>
+          </div>
+        </div>
+      `;
+    }
+  },
+
+  // PHASE 3 — Découverte de la différence
+  {
+    render: (container) => {
+      container.innerHTML = `
+        <div class="card">
+          <div class="card-title"><span class="icon">📋</span> Commande n°3 : Hugo (la différence !)</div>
+          <p>Hugo achète une pizza coupée en <strong>5 parts</strong>. Il la partage avec sa sœur.</p>
+          <p>Hugo avait <strong>4 parts</strong>. Il en donne <strong>1 part</strong> à sa sœur.</p>
+          
+          <div class="pizza-visual">
+            ${createPizzaSVG(5, [0,1,2,3], '#D94F30', 110)}
+            <span class="operator">−</span>
+            ${createPizzaSVG(5, [0], '#E8652A', 110)}
+            <span class="operator">=</span>
+            <span class="operator" style="font-size:2rem">?</span>
+          </div>
+          
+          <div class="quiz-question">Combien de parts reste-t-il à Hugo ?</div>
+          <div class="choices" id="q3choices">
+            <button class="choice-btn" onclick="checkPhase3(this, false)">2 parts</button>
+            <button class="choice-btn" onclick="checkPhase3(this, true)">3 parts</button>
+            <button class="choice-btn" onclick="checkPhase3(this, false)">5 parts</button>
+            <button class="choice-btn" onclick="checkPhase3(this, false)">4 parts</button>
+          </div>
+          <div class="feedback" id="feedback3"></div>
+        </div>
+
+        <div class="card hidden" id="card3b">
+          <div class="card-title"><span class="icon">💡</span> En fractions...</div>
+          <div class="highlight-box">
+            <p><span class="fraction"><span class="num">4</span><span class="den">5</span></span> − <span class="fraction"><span class="num">1</span><span class="den">5</span></span> = <span class="fraction"><span class="num">4 − 1</span><span class="den">5</span></span> = <span class="fraction"><span class="num">3</span><span class="den">5</span></span></p>
+          </div>
+          
+          <div class="pizza-visual">
+            ${createPizzaSVG(5, [0,1,2], '#4CAF50', 130)}
+          </div>
+          <div class="result-text">Il reste <span class="fraction"><span class="num">3</span><span class="den">5</span></span> de la pizza à Hugo !</div>
+
+          <div class="rule-box">
+            <div class="rule-title">📏 Règle découverte</div>
+            <div class="rule-formula" style="font-size:1rem">
+              Pour la <strong>soustraction</strong> aussi, on soustrait les numérateurs<br>et on garde le <strong>même dénominateur</strong> !
+            </div>
+          </div>
+          
+          <div class="nav-row">
+            <button class="nav-btn primary" onclick="goToPhase(3)">S'entraîner →</button>
+          </div>
+        </div>
+      `;
+    }
+  },
+
+  // PHASE 4 — Exercices mélangés (somme + différence)
+  {
+    render: (container) => {
+      const exercises = [
+        { a: 3, b: 4, d: 9, op: '+', answer: 7 },
+        { a: 7, b: 2, d: 10, op: '−', answer: 5 },
+        { a: 1, b: 5, d: 12, op: '+', answer: 6 },
+        { a: 8, b: 3, d: 11, op: '−', answer: 5 },
+      ];
+
+      let html = `<div class="card">
+        <div class="card-title"><span class="icon">🎯</span> À toi de jouer ! (4 calculs)</div>
+        <p>Calcule chaque somme ou différence. Écris le numérateur du résultat.</p>`;
+
+      exercises.forEach((ex, i) => {
+        html += `
+        <div style="text-align:center;margin:20px 0;padding:14px;background:#FAFAFA;border-radius:12px">
+          <span style="font-weight:800;font-size:1.15rem">
+            <span class="fraction"><span class="num">${ex.a}</span><span class="den">${ex.d}</span></span>
+            ${ex.op}
+            <span class="fraction"><span class="num">${ex.b}</span><span class="den">${ex.d}</span></span>
+            = 
+            <span class="inline-fraction-input">
+              <input class="num-input" id="ex4_${i}" type="text" maxlength="2" placeholder="?">
+              <div class="bar"></div>
+              <span style="font-weight:800;padding:4px 6px">${ex.d}</span>
+            </span>
+          </span>
+          <span id="ex4_icon_${i}" style="margin-left:10px;font-size:1.3rem"></span>
+        </div>`;
+      });
+
+      html += `
+        <div class="nav-row">
+          <button class="nav-btn primary" onclick="checkPhase4()">Vérifier tout ✓</button>
+        </div>
+        <div class="feedback" id="feedback4"></div>
+      </div>
+
+      <div class="card hidden" id="card4b">
+        <div class="card-title"><span class="icon">📐</span> La règle à retenir</div>
+        
+        <div class="rule-box">
+          <div class="rule-title">✨ Somme de fractions de même dénominateur</div>
+          <div class="rule-formula">
+            <span class="fraction"><span class="num">a</span><span class="den">n</span></span> + <span class="fraction"><span class="num">b</span><span class="den">n</span></span> = <span class="fraction"><span class="num">a + b</span><span class="den">n</span></span>
+          </div>
+        </div>
+
+        <div class="rule-box" style="background: linear-gradient(135deg, #E3F2FD, #E8EAF6); border-color: var(--accent-blue);">
+          <div class="rule-title" style="color:var(--accent-blue)">✨ Différence de fractions de même dénominateur</div>
+          <div class="rule-formula">
+            <span class="fraction"><span class="num">a</span><span class="den">n</span></span> − <span class="fraction"><span class="num">b</span><span class="den">n</span></span> = <span class="fraction"><span class="num">a − b</span><span class="den">n</span></span>
+          </div>
+        </div>
+        
+        <div class="highlight-box">
+          <p><strong>⚠️ Attention :</strong> cela ne marche <strong>que si les dénominateurs sont les mêmes</strong> ! On ne touche jamais au dénominateur.</p>
+        </div>
+
+        <div class="nav-row">
+          <button class="nav-btn primary" onclick="goToPhase(4)">Défi final ! 🏆</button>
+        </div>
+      </div>`;
+
+      container.innerHTML = html;
+    }
+  },
+
+  // PHASE 5 — Défi final
+  {
+    render: (container) => {
+      const challenges = [
+        { q: 'Dans une pizza coupée en 7 parts, Nadia mange 2 parts le matin et 4 parts le soir. Quelle fraction de la pizza a-t-elle mangée ?', numAns: 6, denAns: 7, hint: '2/7 + 4/7' },
+        { q: 'Karim a les 9/12 d\'une pizza. Il donne 5/12 à son ami. Quelle fraction lui reste-t-il ?', numAns: 4, denAns: 12, hint: '9/12 − 5/12' },
+        { q: 'Au goûter, Salma mange 1/8 de pizza, puis 3/8, puis encore 2/8. Combien a-t-elle mangé en tout ?', numAns: 6, denAns: 8, hint: '1/8 + 3/8 + 2/8' },
+      ];
+
+      let html = `<div class="card">
+        <div class="card-title"><span class="icon">🏆</span> Défi final — Problèmes</div>
+        <p>Résous chaque problème en donnant ta réponse sous forme de fraction.</p>`;
+
+      challenges.forEach((c, i) => {
+        html += `
+        <div style="margin:20px 0;padding:16px;background:#FAFAFA;border-radius:12px;border-left:4px solid var(--accent-purple)">
+          <p style="font-weight:700;margin-bottom:10px;color:var(--text-dark)">${i+1}. ${c.q}</p>
+          <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:8px">💡 Indice : ${c.hint}</p>
+          <div style="text-align:center">
+            <span style="font-weight:800;font-size:1.1rem">Réponse : </span>
+            <span class="inline-fraction-input">
+              <input class="num-input" id="final_num_${i}" type="text" maxlength="2" placeholder="?">
+              <div class="bar"></div>
+              <input class="den-input" id="final_den_${i}" type="text" maxlength="2" placeholder="?">
+            </span>
+            <span id="final_icon_${i}" style="margin-left:10px;font-size:1.3rem"></span>
+          </div>
+        </div>`;
+      });
+
+      html += `
+        <div class="nav-row">
+          <button class="nav-btn primary" onclick="checkFinal()">Corriger le défi ✓</button>
+        </div>
+        <div class="feedback" id="feedbackFinal"></div>
+      </div>
+      
+      <div class="card hidden" id="cardFinal">
+        <div class="card-title"><span class="icon">🎉</span> Résultats</div>
+        <div class="score-display">
+          <div class="score-circle">
+            <div class="score-number" id="finalScore">0/3</div>
+            <div class="score-label">RÉUSSITE</div>
+          </div>
+        </div>
+        <div class="stars-container" id="starsContainer"></div>
+        <div id="finalMessage" style="text-align:center;font-weight:700;font-size:1.1rem;margin:12px 0"></div>
+        
+        <div class="rule-box" style="margin-top:20px">
+          <div class="rule-title">📝 Ce que j'ai appris aujourd'hui</div>
+          <p style="text-align:left;font-size:0.95rem;line-height:1.8">
+            Pour <strong>additionner</strong> ou <strong>soustraire</strong> des fractions qui ont le <strong>même dénominateur</strong> :<br>
+            → On additionne (ou soustrait) les <strong>numérateurs</strong><br>
+            → On garde le <strong>même dénominateur</strong><br>
+            → On ne touche <strong>jamais</strong> au dénominateur !
+          </p>
+        </div>
+
+        <div class="nav-row">
+          <button class="nav-btn secondary" onclick="goToPhase(0)">🔄 Recommencer</button>
+        </div>
+      </div>`;
+
+      container.innerHTML = html;
+    }
+  }
+];
+
+let currentPhase = 0;
+
+function goToPhase(index) {
+  currentPhase = index;
+  const container = document.getElementById('phaseContainer');
+  container.style.opacity = '0';
+  container.style.transform = 'translateY(20px)';
+  
+  setTimeout(() => {
+    phases[index].render(container);
+    updateProgress(index);
+    container.style.transition = 'opacity 0.4s, transform 0.4s';
+    container.style.opacity = '1';
+    container.style.transform = 'translateY(0)';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, 300);
+}
+
+function updateProgress(phase) {
+  const pct = ((phase + 1) / phases.length) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  const labels = ['Découverte', 'Entraînement +', 'Découverte −', 'Pratique', 'Défi final'];
+  document.getElementById('progressLabel').textContent = `Étape ${phase + 1} / ${phases.length} — ${labels[phase]}`;
+}
+
+// Pizza SVG generator
+function createPizzaSVG(totalSlices, filledIndices, fillColor, size) {
+  const cx = size / 2, cy = size / 2, r = size / 2 - 4;
+  let paths = '';
+  const anglePerSlice = (2 * Math.PI) / totalSlices;
+
+  for (let i = 0; i < totalSlices; i++) {
+    const startAngle = i * anglePerSlice - Math.PI / 2;
+    const endAngle = (i + 1) * anglePerSlice - Math.PI / 2;
+    const x1 = cx + r * Math.cos(startAngle);
+    const y1 = cy + r * Math.sin(startAngle);
+    const x2 = cx + r * Math.cos(endAngle);
+    const y2 = cy + r * Math.sin(endAngle);
+    const largeArc = anglePerSlice > Math.PI ? 1 : 0;
+    const d = `M${cx},${cy} L${x1},${y1} A${r},${r} 0 ${largeArc},1 ${x2},${y2} Z`;
+
+    const isFilled = filledIndices.includes(i);
+    const fill = isFilled ? fillColor : '#F5E6C8';
+    const stroke = isFilled ? '#C0392B' : '#D4B896';
+    paths += `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="1.5" opacity="${isFilled ? 1 : 0.5}"/>`;
+  }
+
+  // Crust ring
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="#F5D66B" stroke="#E8A849" stroke-width="3"/>
+    ${paths}
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#E8A849" stroke-width="3"/>
+  </svg>`;
+}
+
+// Phase 1 check
+function checkAnswer(btn, correct) {
+  const container = btn.parentElement;
+  const buttons = container.querySelectorAll('.choice-btn');
+  buttons.forEach(b => b.classList.add('disabled'));
+
+  if (correct) {
+    btn.classList.add('correct');
+    document.getElementById('feedback1').innerHTML = '🎉 Bravo ! 2 parts + 3 parts = 5 parts !';
+    document.getElementById('feedback1').className = 'feedback success';
+    setTimeout(() => {
+      document.getElementById('card1b').classList.remove('hidden');
+      document.getElementById('card1b').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 600);
+  } else {
+    btn.classList.add('wrong');
+    document.getElementById('feedback1').innerHTML = '❌ Pas tout à fait... Compte bien : 2 + 3 = ?';
+    document.getElementById('feedback1').className = 'feedback error';
+    setTimeout(() => { 
+      buttons.forEach(b => { b.classList.remove('disabled','wrong'); }); 
+    }, 1200);
+  }
+}
+
+// Phase 2 check
+function checkPhase2() {
+  const num = document.getElementById('ans2num').value.trim();
+  const den = document.getElementById('ans2den').value.trim();
+  const fb = document.getElementById('feedback2');
+
+  if (num === '5' && den === '8') {
+    fb.innerHTML = '🎉 Parfait ! 3/8 + 2/8 = 5/8';
+    fb.className = 'feedback success';
+    setTimeout(() => {
+      document.getElementById('card2b').classList.remove('hidden');
+      document.getElementById('card2b').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 600);
+  } else {
+    fb.innerHTML = '❌ Réessaie ! Additionne les numérateurs, garde le dénominateur.';
+    fb.className = 'feedback error';
+  }
+}
+
+// Phase 3 check
+function checkPhase3(btn, correct) {
+  const container = btn.parentElement;
+  const buttons = container.querySelectorAll('.choice-btn');
+  buttons.forEach(b => b.classList.add('disabled'));
+
+  if (correct) {
+    btn.classList.add('correct');
+    document.getElementById('feedback3').innerHTML = '🎉 Oui ! 4 − 1 = 3 parts restantes.';
+    document.getElementById('feedback3').className = 'feedback success';
+    setTimeout(() => {
+      document.getElementById('card3b').classList.remove('hidden');
+      document.getElementById('card3b').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 600);
+  } else {
+    btn.classList.add('wrong');
+    document.getElementById('feedback3').innerHTML = '❌ Pas tout à fait... 4 parts moins 1 part = ?';
+    document.getElementById('feedback3').className = 'feedback error';
+    setTimeout(() => { 
+      buttons.forEach(b => { b.classList.remove('disabled','wrong'); }); 
+    }, 1200);
+  }
+}
+
+// Phase 4 check
+function checkPhase4() {
+  const answers = [7, 5, 6, 5];
+  let correct = 0;
+
+  answers.forEach((ans, i) => {
+    const input = document.getElementById(`ex4_${i}`);
+    const icon = document.getElementById(`ex4_icon_${i}`);
+    const val = input.value.trim();
+
+    if (val === String(ans)) {
+      icon.textContent = '✅';
+      input.style.borderColor = 'var(--success)';
+      input.style.background = '#E8F5E9';
+      correct++;
+    } else {
+      icon.textContent = '❌';
+      input.style.borderColor = 'var(--error)';
+      input.style.background = '#FFEBEE';
+      input.value = ans;
+    }
+  });
+
+  const fb = document.getElementById('feedback4');
+  if (correct === 4) {
+    fb.innerHTML = `🎉 Parfait ! 4/4 ! Tu maîtrises la règle !`;
+    fb.className = 'feedback success';
+  } else {
+    fb.innerHTML = `${correct}/4 correct${correct > 1 ? 's' : ''}. Les réponses ont été corrigées en rouge.`;
+    fb.className = 'feedback error';
+  }
+  
+  setTimeout(() => {
+    document.getElementById('card4b').classList.remove('hidden');
+    document.getElementById('card4b').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 800);
+}
+
+// Phase 5 (Final) check
+function checkFinal() {
+  const challenges = [
+    { numAns: 6, denAns: 7 },
+    { numAns: 4, denAns: 12 },
+    { numAns: 6, denAns: 8 },
+  ];
+
+  let score = 0;
+  challenges.forEach((c, i) => {
+    const numVal = document.getElementById(`final_num_${i}`).value.trim();
+    const denVal = document.getElementById(`final_den_${i}`).value.trim();
+    const icon = document.getElementById(`final_icon_${i}`);
+
+    if (numVal === String(c.numAns) && denVal === String(c.denAns)) {
+      icon.textContent = '✅';
+      score++;
+    } else {
+      icon.textContent = `❌ → ${c.numAns}/${c.denAns}`;
+    }
+  });
+
+  document.getElementById('finalScore').textContent = `${score}/3`;
+
+  const stars = document.getElementById('starsContainer');
+  stars.innerHTML = '';
+  for (let i = 0; i < score; i++) {
+    stars.innerHTML += `<span class="star">⭐</span>`;
+  }
+  for (let i = score; i < 3; i++) {
+    stars.innerHTML += `<span class="star" style="filter:grayscale(1)">⭐</span>`;
+  }
+
+  const msg = document.getElementById('finalMessage');
+  if (score === 3) {
+    msg.innerHTML = '🏆 Excellent ! Tu es un vrai champion des fractions !';
+    msg.style.color = 'var(--success)';
+    launchConfetti();
+  } else if (score >= 2) {
+    msg.innerHTML = '👏 Très bien ! Encore un petit effort et ce sera parfait !';
+    msg.style.color = 'var(--accent-blue)';
+  } else {
+    msg.innerHTML = '💪 Continue à t\'entraîner, tu vas y arriver !';
+    msg.style.color = 'var(--pizza-sauce)';
+  }
+
+  document.getElementById('cardFinal').classList.remove('hidden');
+  document.getElementById('cardFinal').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function launchConfetti() {
+  const colors = ['#D94F30', '#F5D66B', '#E8A849', '#4CAF50', '#7C4DFF', '#2196F3'];
+  for (let i = 0; i < 50; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.top = '-10px';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.animationDelay = Math.random() * 0.8 + 's';
+    el.style.animationDuration = (1.5 + Math.random()) + 's';
+    el.style.transform = `rotate(${Math.random() * 360}deg)`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3000);
+  }
+}
+
+// Init
+goToPhase(0);
+</script>
+</body>
+</html>
